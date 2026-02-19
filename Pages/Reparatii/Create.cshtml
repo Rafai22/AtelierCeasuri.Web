@@ -1,0 +1,63 @@
+﻿@page
+@model AtelierCeasuri.Web.Pages.Reparatii.CreateModel
+
+@{
+    ViewData["Title"] = "Create";
+}
+
+<h1>Create</h1>
+
+<h4>Reparatie</h4>
+<hr />
+
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+
+            <div class="form-group">
+                <label>Ceas</label>
+                <select asp-for="Reparatie.CeasId"
+                        asp-items="Model.CeasuriList"
+                        class="form-control">
+                </select>
+                <span asp-validation-for="Reparatie.CeasId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reparatie.Status"></label>
+                <input asp-for="Reparatie.Status" class="form-control" />
+                <span asp-validation-for="Reparatie.Status" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label asp-for="Reparatie.DescriereProblema"></label>
+                <input asp-for="Reparatie.DescriereProblema" class="form-control" />
+                <span asp-validation-for="Reparatie.DescriereProblema" class="text-danger"></span>
+            </div>
+
+            <div class="form-group">
+                <label>Angajat</label>
+                <select asp-for="Reparatie.AngajatId"
+                        asp-items="Model.AngajatiList"
+                        class="form-control">
+                </select>
+                <span asp-validation-for="Reparatie.AngajatId" class="text-danger"></span>
+            </div>
+
+            <div class="form-group mt-2">
+                <input type="submit" value="Create" class="btn btn-primary" />
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

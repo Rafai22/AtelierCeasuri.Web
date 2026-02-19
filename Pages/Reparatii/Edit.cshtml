@@ -1,0 +1,51 @@
+﻿@page
+@model AtelierCeasuri.Web.Pages.Reparatii.EditModel
+
+@{
+    ViewData["Title"] = "Edit";
+}
+
+<h1>Edit</h1>
+
+<h4>Reparatie</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Reparatie.Id" />
+            <div class="form-group">
+                <label asp-for="Reparatie.DataPrimire" class="control-label"></label>
+                <input asp-for="Reparatie.DataPrimire" class="form-control" />
+                <span asp-validation-for="Reparatie.DataPrimire" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+<span class="text-danger">*</span>
+                <label asp-for="Reparatie.Status" class="control-label"></label>
+                <input asp-for="Reparatie.Status" class="form-control" aria-required="true"/>
+                <span asp-validation-for="Reparatie.Status" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reparatie.DescriereProblema" class="control-label"></label>
+                <input asp-for="Reparatie.DescriereProblema" class="form-control" />
+                <span asp-validation-for="Reparatie.DescriereProblema" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <label asp-for="Reparatie.CeasId" class="control-label"></label>
+                <select asp-for="Reparatie.CeasId" class="form-control" asp-items="ViewBag.CeasId" ></select>
+                <span asp-validation-for="Reparatie.CeasId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}
